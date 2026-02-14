@@ -1,0 +1,113 @@
+<!DOCTYPE html>  <html lang="es">    <head>    
+<meta charset="UTF-8">    
+<title>¿Quieres ser mi San Valentín? ❤️</title>    
+<style>    
+    body{    
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);    
+        font-family: 'Segoe UI', sans-serif;    
+        display:flex;    
+        justify-content:center;    
+        align-items:center;    
+        height:100vh;    
+        margin:0;    
+        overflow:hidden;    
+    }    
+    .carta{    
+        background:white;    
+        padding:30px;    
+        border-radius:20px;    
+        box-shadow:0 10px 25px rgba(0,0,0,0.2);    
+        max-width:420px;    
+        text-align:center;    
+        animation:latido 1.5s infinite;    
+        position:relative;    
+        z-index:2;    
+    }    
+    h1{ color:#e63946; }    
+    p{    
+        color:#444;    
+        font-size:16px;    
+        line-height:1.6;    
+    }    
+    .pregunta{    
+        margin-top:15px;    
+        font-size:18px;    
+        color:#d62828;    
+        font-weight:bold;    
+    }    
+    button{    
+        margin-top:15px;    
+        padding:10px 20px;    
+        border:none;    
+        border-radius:20px;    
+        background:#e63946;    
+        color:white;    
+        font-size:16px;    
+        cursor:pointer;    
+        transition:0.3s;    
+    }    
+    button:hover{    
+        background:#d62828;    
+        transform:scale(1.05);    
+    }    
+    .sorpresa{    
+        margin-top:15px;    
+        display:none;    
+        color:#6a040f;    
+        font-weight:bold;    
+    }    
+    .heart{    
+        position:absolute;    
+        color:#ff4d6d;    
+        font-size:20px;    
+        animation:flotar 3s linear infinite;    
+    }    
+    @keyframes flotar{    
+        0%{ transform:translateY(0) scale(1); opacity:1;}    
+        100%{ transform:translateY(-600px) scale(1.5); opacity:0;}    
+    }    
+    @keyframes latido{    
+        0%{transform:scale(1);}    
+        50%{transform:scale(1.03);}    
+        100%{transform:scale(1);}    
+    }    
+    iframe{ display:none; }    
+</style>    
+</head>    
+<body>  <!-- Música de fondo -->  <iframe width="0" height="0"    
+src="https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&loop=1&playlist=2Vv-BfVoq4g"    
+frameborder="0"    
+allow="autoplay">    
+</iframe>  <div class="carta">    
+    <h1>Feliz Día de San Valentín ❤️</h1>    
+    <p>    
+        Mi amor, eres mi presente, mi futuro y todo lo que quiero en esta vida.    
+        Contigo aprendí que el amor verdadero sí existe.    
+    </p>    
+    <p>    
+        Quiero caminar a tu lado en cada etapa de nuestra historia,    
+        apoyarte en los días difíciles y en los momentso felices   
+    </p>  <div class="pregunta">    
+    💌 ¿Quieres ser mi San Valentín hoy, mañana y todos los días de mi vida? 💖    
+</div>    <button onclick="mostrarSorpresa()">Sí, quiero 💕</button>
+
+<div class="sorpresa" id="mensaje">    
+    💍 Entonces prepárate… porque quiero que seas el amor de mi vida para siempre.    
+    Gracias por elegirme. Te amo infinitamente. 💖✨    
+</div>  </div>  <script>    
+function mostrarSorpresa(){    
+    document.getElementById("mensaje").style.display="block";    
+    for(let i=0; i<20; i++){    
+        let heart = document.createElement("div");    
+        heart.className = "heart";    
+        heart.innerHTML = "💖";    
+        heart.style.left = Math.random()*100 + "vw";    
+        heart.style.top = "100vh";    
+        heart.style.fontSize = (Math.random()*20+15)+"px";    
+        heart.style.animationDuration = (Math.random()*2+2)+"s";    
+        document.body.appendChild(heart);    
+        setTimeout(()=>{ heart.remove(); },3000);    
+    }    
+}    
+</script>  </body>    
+</html>
